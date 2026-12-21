@@ -1,0 +1,29 @@
+{
+  "name": "esof401-deploy-and-observe-js",
+  "version": "1.0.0",
+  "description": "ESOF401 Software Deployment & Maintenance — Node.js/Express microservice with Docker, GitHub Actions, Prometheus, Grafana, Loki & Promtail",
+  "main": "app/server.js",
+  "scripts": {
+    "start": "node app/server.js",
+    "dev": "node --watch app/server.js",
+    "test": "node --test app/test_app.js",
+    "lint": "node --check app/server.js && node --check app/index.js && node --check app/logger.js && node --check app/metrics.js && node --check scripts/generate-traffic.js",
+    "traffic": "node scripts/generate-traffic.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.1",
+    "prom-client": "^15.1.3"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  },
+  "author": "Sahel Farid Saghatforoush (20222022814)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sahelfarid/esof401-deploy-and-observe-js.git"
+  },
+  "license": "MIT"
+}

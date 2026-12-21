@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: "esof401-js-api"
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["app:8000"]
+        labels:
+          service: "esof401-js-api"
+
+  - job_name: "prometheus"
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["localhost:9090"]
